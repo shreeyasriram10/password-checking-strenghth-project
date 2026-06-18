@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Meta Tags for Responsive Design and SEO -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Check your password strength with real-time validation"
+    />
+    <title>Password Strength Checker</title>
+
+    <!-- Link to External CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Font Awesome Icons for Show/Hide Password and Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Header Section -->
+      <header class="header">
+        <h1 class="title">🔐 Password Strength Checker</h1>
+        <p class="subtitle">Check the strength of your password in real-time</p>
+      </header>
+
+      <!-- Main Content Card (Glassmorphism Design) -->
+      <div class="card">
+        <!-- Password Input Section -->
+        <div class="input-group">
+          <label for="passwordInput" class="label">Enter Your Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="passwordInput"
+              class="password-input"
+              placeholder="Type your password here..."
+              autocomplete="off"
+            />
+            <!-- Toggle Password Visibility Button -->
+            <button
+              type="button"
+              id="togglePassword"
+              class="toggle-password-btn"
+              aria-label="Toggle password visibility"
+            >
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Password Length Display -->
+        <div class="password-info">
+          <span id="passwordLength" class="length-text">0/20 characters</span>
+        </div>
+
+        <!-- Strength Meter Section -->
+        <div class="strength-section">
+          <!-- Strength Label -->
+          <div class="strength-header">
+            <span class="strength-label">Password Strength:</span>
+            <span id="strengthText" class="strength-text">No Password</span>
+          </div>
+
+          <!-- Animated Progress Bar -->
+          <div class="strength-bar-container">
+            <div id="strengthBar" class="strength-bar"></div>
+          </div>
+
+          <!-- Strength Percentage -->
+          <div class="strength-percentage">
+            <span id="strengthPercentage">0%</span>
+          </div>
+        </div>
+
+        <!-- Requirements Checklist Section -->
+        <div class="requirements-section">
+          <h3 class="requirements-title">
+            <i class="fas fa-check-circle"></i> Requirements
+          </h3>
+
+          <!-- Requirement Items -->
+          <ul class="requirements-list">
+            <li class="requirement-item" id="req-length">
+              <span class="requirement-icon">
+                <i class="fas fa-circle"></i>
+              </span>
+              <span class="requirement-text">At least 8 characters</span>
+            </li>
+
+            <li class="requirement-item" id="req-uppercase">
+              <span class="requirement-icon">
+                <i class="fas fa-circle"></i>
+              </span>
+              <span class="requirement-text">Uppercase letter (A-Z)</span>
+            </li>
+
+            <li class="requirement-item" id="req-lowercase">
+              <span class="requirement-icon">
+                <i class="fas fa-circle"></i>
+              </span>
+              <span class="requirement-text">Lowercase letter (a-z)</span>
+            </li>
+
+            <li class="requirement-item" id="req-number">
+              <span class="requirement-icon">
+                <i class="fas fa-circle"></i>
+              </span>
+              <span class="requirement-text">Number (0-9)</span>
+            </li>
+
+            <li class="requirement-item" id="req-special">
+              <span class="requirement-icon">
+                <i class="fas fa-circle"></i>
+              </span>
+              <span class="requirement-text">
+                Special character (!@#$%^&*...)
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Action Buttons Section -->
+        <div class="button-group">
+          <!-- Reset Button -->
+          <button type="button" id="resetBtn" class="btn btn-secondary">
+            <i class="fas fa-redo"></i> Reset
+          </button>
+
+          <!-- Submit Button -->
+          <button type="button" id="submitBtn" class="btn btn-primary">
+            <i class="fas fa-check"></i> Submit Password
+          </button>
+        </div>
+
+        <!-- Success Message (Initially Hidden) -->
+        <div id="successMessage" class="success-message">
+          <i class="fas fa-check-circle"></i>
+          <p>Excellent! Your password is strong and ready to use.</p>
+        </div>
+      </div>
+
+      <!-- Footer Section -->
+      <footer class="footer">
+        <p>
+          💡 Tip: Use a mix of uppercase, lowercase, numbers, and special
+          characters for a stronger password.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Link to External JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>

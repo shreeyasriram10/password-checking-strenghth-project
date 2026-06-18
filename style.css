@@ -1,0 +1,690 @@
+/* ==========================================
+   PASSWORD STRENGTH CHECKER - CSS
+   Modern, Responsive Design with Glassmorphism
+   ========================================== */
+
+/* ==========================================
+   1. GLOBAL STYLES & CSS VARIABLES
+   ========================================== */
+
+:root {
+  /* Color Palette */
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --background-gradient: linear-gradient(
+    135deg,
+    #0f0c29 0%,
+    #302b63 50%,
+    #24243e 100%
+  );
+  --weak-color: #ff6b6b;
+  --medium-color: #ffa726;
+  --strong-color: #66bb6a;
+
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --text-muted: #808080;
+
+  /* Border & Shadow */
+  --border-color: rgba(255, 255, 255, 0.1);
+  --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+
+  /* Border Radius */
+  --border-radius: 15px;
+
+  /* Transitions */
+  --transition: all 0.3s ease;
+}
+
+/* ==========================================
+   2. RESET & BASE STYLES
+   ========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--background-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated Background Elements */
+body::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle,
+    rgba(102, 126, 234, 0.1) 0%,
+    transparent 70%
+  );
+  animation: float 25s infinite ease-in-out;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: -50%;
+  left: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(118, 75, 162, 0.1) 0%, transparent 70%);
+  animation: float 30s infinite ease-in-out reverse;
+  z-index: -1;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(30px) translateX(30px);
+  }
+}
+
+/* ==========================================
+   3. CONTAINER & LAYOUT
+   ========================================== */
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  animation: slideInUp 0.6s ease-out;
+}
+
+/* Slide In Animation */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   4. HEADER STYLES
+   ========================================== */
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+  letter-spacing: 0.3px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   5. CARD STYLES (GLASSMORPHISM)
+   ========================================== */
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 40px 30px;
+  box-shadow: var(--shadow);
+  animation: slideInUp 0.6s ease-out 0.1s both;
+}
+
+/* Hover Effect on Card */
+.card:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.2);
+  transition: var(--transition);
+}
+
+/* ==========================================
+   6. INPUT GROUP STYLES
+   ========================================== */
+
+.input-group {
+  margin-bottom: 25px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Password Wrapper (Input + Toggle Button) */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input {
+  width: 100%;
+  padding: 15px 45px 15px 18px;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  outline: none;
+}
+
+.password-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.password-input:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(102, 126, 234, 0.5);
+  box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+}
+
+/* Toggle Password Visibility Button */
+.toggle-password-btn {
+  position: absolute;
+  right: 15px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: var(--transition);
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-password-btn:hover {
+  color: var(--primary-gradient);
+  transform: scale(1.15);
+}
+
+/* ==========================================
+   7. PASSWORD INFO & LENGTH
+   ========================================== */
+
+.password-info {
+  margin-bottom: 20px;
+  text-align: right;
+}
+
+.length-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ==========================================
+   8. STRENGTH SECTION STYLES
+   ========================================== */
+
+.strength-section {
+  margin-bottom: 30px;
+}
+
+.strength-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.strength-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Strength Text (Weak/Medium/Strong) */
+.strength-text {
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 5px 15px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.strength-text.weak {
+  color: var(--weak-color);
+  background: rgba(255, 107, 107, 0.2);
+}
+
+.strength-text.medium {
+  color: var(--medium-color);
+  background: rgba(255, 167, 38, 0.2);
+}
+
+.strength-text.strong {
+  color: var(--strong-color);
+  background: rgba(102, 187, 106, 0.2);
+  animation: pulse 0.6s ease-out;
+}
+
+/* Pulse Animation for Strong Password */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
+   9. STRENGTH BAR STYLES
+   ========================================== */
+
+.strength-bar-container {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.strength-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--weak-color), var(--medium-color));
+  transition: width 0.5s ease, background 0.5s ease;
+}
+
+.strength-bar.weak {
+  width: 33%;
+  background: var(--weak-color);
+}
+
+.strength-bar.medium {
+  width: 66%;
+  background: linear-gradient(90deg, var(--medium-color), var(--strong-color));
+}
+
+.strength-bar.strong {
+  width: 100%;
+  background: var(--strong-color);
+  box-shadow: 0 0 15px rgba(102, 187, 106, 0.5);
+}
+
+/* ==========================================
+   10. STRENGTH PERCENTAGE
+   ========================================== */
+
+.strength-percentage {
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+#strengthPercentage {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ==========================================
+   11. REQUIREMENTS SECTION
+   ========================================== */
+
+.requirements-section {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.requirements-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.requirements-title i {
+  color: var(--strong-color);
+}
+
+/* Requirements List */
+.requirements-list {
+  list-style: none;
+}
+
+/* Requirement Items */
+.requirement-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.requirement-item:hover {
+  color: var(--text-primary);
+}
+
+/* Requirement Icon */
+.requirement-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  transition: var(--transition);
+}
+
+.requirement-item.satisfied .requirement-icon {
+  background: var(--strong-color);
+  color: white;
+  box-shadow: 0 0 10px rgba(102, 187, 106, 0.4);
+}
+
+.requirement-item.satisfied {
+  color: var(--strong-color);
+}
+
+/* ==========================================
+   12. BUTTON STYLES
+   ========================================== */
+
+.button-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* Button Base Styles */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  outline: none;
+}
+
+/* Primary Button */
+.btn-primary {
+  background: var(--primary-gradient);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* Disabled Button State */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   13. SUCCESS MESSAGE
+   ========================================== */
+
+.success-message {
+  display: none;
+  background: rgba(102, 187, 106, 0.15);
+  border: 2px solid var(--strong-color);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  color: var(--strong-color);
+  animation: slideInUp 0.4s ease-out;
+}
+
+.success-message.show {
+  display: block;
+}
+
+.success-message i {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.success-message p {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ==========================================
+   14. FOOTER STYLES
+   ========================================== */
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  padding: 20px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-style: italic;
+  animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+/* ==========================================
+   15. RESPONSIVE DESIGN
+   ========================================== */
+
+/* Tablet Devices (768px and below) */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+  }
+
+  .card {
+    padding: 30px 20px;
+  }
+
+  .button-group {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* Mobile Devices (480px and below) */
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+  }
+
+  .card {
+    padding: 25px 15px;
+  }
+
+  .label {
+    font-size: 0.95rem;
+  }
+
+  .password-input {
+    padding: 12px 40px 12px 15px;
+    font-size: 0.95rem;
+  }
+
+  .strength-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .requirements-title {
+    font-size: 0.9rem;
+  }
+
+  .requirement-item {
+    font-size: 0.85rem;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 10px 16px;
+  }
+
+  .footer {
+    font-size: 0.8rem;
+    padding: 15px;
+  }
+}
+
+/* ==========================================
+   16. SCROLLBAR STYLING
+   ========================================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(102, 126, 234, 0.5);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 126, 234, 0.7);
+}
+
+/* ==========================================
+   17. ACCESSIBILITY & ANIMATIONS
+   ========================================== */
+
+/* Reduced motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+
+  .btn {
+    display: none;
+  }
+}
